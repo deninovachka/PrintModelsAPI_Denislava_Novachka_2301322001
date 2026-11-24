@@ -11,9 +11,7 @@ router = APIRouter(
 )
 
 
-# =========================
 # GET ALL PRINT MODELS
-# =========================
 
 @router.get("/", response_model=list[schemas.PrintModelResponse])
 def get_print_models(
@@ -30,9 +28,8 @@ def get_print_models(
     )
 
 
-# =========================
+
 # GET PRINT MODEL BY ID
-# =========================
 
 @router.get("/{print_model_id}", response_model=schemas.PrintModelResponse)
 def get_print_model(
@@ -50,9 +47,9 @@ def get_print_model(
     return print_model
 
 
-# =========================
+
 # CREATE PRINT MODEL
-# =========================
+
 
 @router.post(
     "/",
@@ -86,9 +83,8 @@ def create_print_model(
     return result
 
 
-# =========================
 # UPDATE PRINT MODEL
-# =========================
+
 
 @router.put(
     "/{print_model_id}",
@@ -132,9 +128,7 @@ def update_print_model(
     return result
 
 
-# =========================
 # DELETE PRINT MODEL
-# =========================
 
 @router.delete("/{print_model_id}")
 def delete_print_model(
@@ -152,9 +146,8 @@ def delete_print_model(
     return {"message": "Print model deleted successfully."}
 
 
-# =========================
 # GET MODELS BY DESIGNER
-# =========================
+
 
 @router.get(
     "/designer/{designer_id}",
@@ -174,9 +167,7 @@ def get_print_models_by_designer(
 
     return crud.get_print_models_by_designer(db, designer_id)
 
-# =========================
 # PRINT MODEL MATERIALS
-# =========================
 
 @router.get(
     "/{print_model_id}/materials",
@@ -295,9 +286,9 @@ def remove_material_from_print_model(
     return {"message": "Material removed from print model successfully."}
 
 
-# =========================
+
 # CALCULATE MATERIALS
-# =========================
+
 
 @router.get("/{print_model_id}/calculate")
 def calculate_materials_for_copies(

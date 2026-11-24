@@ -2,10 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
-
-# -------------------------
 # DESIGNERS
-# -------------------------
 
 class DesignerBase(BaseModel):
     name: str
@@ -41,9 +38,7 @@ class DesignerResponse(DesignerBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-# -------------------------
 # CATEGORIES
-# -------------------------
 
 class CategoryBase(BaseModel):
     name: str
@@ -71,9 +66,9 @@ class CategoryResponse(CategoryBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-# -------------------------
+
 # MATERIALS
-# -------------------------
+
 
 class MaterialBase(BaseModel):
     name: str
@@ -101,9 +96,7 @@ class MaterialResponse(MaterialBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-# -------------------------
 # PRINT MODEL MATERIALS
-# -------------------------
 
 class PrintModelMaterialBase(BaseModel):
     material_id: int
@@ -130,9 +123,8 @@ class PrintModelMaterialResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-# -------------------------
+
 # PRINT MODELS
-# -------------------------
 
 class PrintModelBase(BaseModel):
     title: str
@@ -161,6 +153,6 @@ class PrintModelUpdate(PrintModelBase):
 
 class PrintModelResponse(PrintModelBase):
     id: int
-    materials: list[PrintModelMaterialResponse] = []
+    materials: list[PrintModelMaterialResponse] = Field(default_factory=list)
 
     model_config = ConfigDict(from_attributes=True)

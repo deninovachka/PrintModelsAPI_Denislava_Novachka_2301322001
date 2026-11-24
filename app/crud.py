@@ -3,9 +3,8 @@ from sqlalchemy.orm import Session
 from app import models, schemas
 
 
-# =========================
 # DESIGNERS
-# =========================
+
 
 def get_designers(db: Session):
     return db.query(models.Designer).all()
@@ -69,9 +68,9 @@ def delete_designer(db: Session, designer_id: int):
 
     return True
 
-# =========================
+
 # CATEGORIES
-# =========================
+
 
 def get_categories(db: Session):
     return db.query(models.Category).all()
@@ -132,9 +131,9 @@ def delete_category(db: Session, category_id: int):
 
     return True
 
-# =========================
+
 # MATERIALS
-# =========================
+
 
 def get_materials(db: Session):
     return db.query(models.Material).all()
@@ -198,9 +197,9 @@ def delete_material(db: Session, material_id: int):
 
     return True
 
-# =========================
+
 # PRINT MODELS
-# =========================
+
 
 def get_print_models(
     db: Session,
@@ -353,9 +352,9 @@ def delete_print_model(
 
     return True
 
-# =========================
+
 # PRINT MODEL MATERIALS
-# =========================
+
 
 def get_print_model_materials(
     db: Session,
