@@ -130,7 +130,7 @@ class PrintModelBase(BaseModel):
     title: str
     instructions: str
     print_time: int = Field(gt=0)
-    copies: int = Field(gt=0, le=51)
+    copies: int = Field(gt=0)
     difficulty: Literal["easy", "medium", "hard"]
     designer_id: int
     category_id: int | None = None
