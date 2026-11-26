@@ -46,7 +46,15 @@ def create_category(
             detail="A category with this name already exists."
         )
 
-    return crud.create_category(db, category)
+    result = crud.create_category(db, category)
+
+    if result is False:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A category with this name already exists."
+        )
+
+    return result
 
 
 @router.put("/{category_id}", response_model=schemas.CategoryResponse)
@@ -71,7 +79,15 @@ def update_category(
             detail="A category with this name already exists."
         )
 
-    return crud.update_category(db, category_id, category)
+    result = crud.update_category(db, category_id, category)
+
+    if result is False:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A category with this name already exists."
+        )
+
+    return result
 
 
 @router.delete("/{category_id}")

@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-
 from app import models, schemas
+from sqlalchemy import func
 
 
 # DESIGNERS
@@ -18,14 +18,14 @@ def get_designer(db: Session, designer_id: int):
 
 def get_designer_by_email(db: Session, email: str):
     return db.query(models.Designer).filter(
-        models.Designer.email == email
+        func.lower(models.Designer.email) == email.strip().lower()
     ).first()
 
 
 def create_designer(db: Session, designer: schemas.DesignerCreate):
     db_designer = models.Designer(
         name=designer.name.strip(),
-        email=str(designer.email)
+        email=str(designer.email).strip().lower()
     )
 
     db.add(db_designer)
@@ -46,7 +46,7 @@ def update_designer(
         return None
 
     db_designer.name = designer.name.strip()
-    db_designer.email = str(designer.email)
+    db_designer.email = str(designer.email).strip().lower()
 
     db.commit()
     db.refresh(db_designer)
@@ -84,11 +84,14 @@ def get_category(db: Session, category_id: int):
 
 def get_category_by_name(db: Session, name: str):
     return db.query(models.Category).filter(
-        models.Category.name == name.strip()
+        func.lower(models.Category.name) == name.strip().lower()
     ).first()
 
 
 def create_category(db: Session, category: schemas.CategoryCreate):
+    if get_category_by_name(db, category.name):
+        return False
+
     db_category = models.Category(
         name=category.name.strip(),
         description=category.description
@@ -110,6 +113,14 @@ def update_category(
 
     if db_category is None:
         return None
+
+    existing_category = db.query(models.Category).filter(
+        func.lower(models.Category.name) == category.name.strip().lower(),
+        models.Category.id != category_id
+    ).first()
+
+    if existing_category:
+        return False
 
     db_category.name = category.name.strip()
     db_category.description = category.description
@@ -147,11 +158,14 @@ def get_material(db: Session, material_id: int):
 
 def get_material_by_name(db: Session, name: str):
     return db.query(models.Material).filter(
-        models.Material.name == name.strip()
+        func.lower(models.Material.name) == name.strip().lower()
     ).first()
 
 
 def create_material(db: Session, material: schemas.MaterialCreate):
+    if get_material_by_name(db, material.name):
+        return False
+
     db_material = models.Material(
         name=material.name.strip(),
         description=material.description
@@ -173,6 +187,14 @@ def update_material(
 
     if db_material is None:
         return None
+
+    existing_material = db.query(models.Material).filter(
+        func.lower(models.Material.name) == material.name.strip().lower(),
+        models.Material.id != material_id
+    ).first()
+
+    if existing_material:
+        return False
 
     db_material.name = material.name.strip()
     db_material.description = material.description

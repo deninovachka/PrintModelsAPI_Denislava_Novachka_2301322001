@@ -46,7 +46,15 @@ def create_material(
             detail="A material with this name already exists."
         )
 
-    return crud.create_material(db, material)
+    result = crud.create_material(db, material)
+
+    if result is False:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A material with this name already exists."
+        )
+
+    return result
 
 
 @router.put("/{material_id}", response_model=schemas.MaterialResponse)
@@ -71,7 +79,15 @@ def update_material(
             detail="A material with this name already exists."
         )
 
-    return crud.update_material(db, material_id, material)
+    result = crud.update_material(db, material_id, material)
+
+    if result is False:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A material with this name already exists."
+        )
+
+    return result
 
 
 @router.delete("/{material_id}")
