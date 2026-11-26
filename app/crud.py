@@ -485,11 +485,7 @@ def remove_material_from_print_model(
     return True
 
 
-def calculate_materials_for_copies(
-    db: Session,
-    print_model_id: int,
-    requested_copies: int
-):
+def calculate_materials_for_copies(db: Session, print_model_id: int, requested_copies: int):
     print_model = get_print_model(db, print_model_id)
 
     if print_model is None:
@@ -498,12 +494,15 @@ def calculate_materials_for_copies(
     calculated_materials = []
 
     for association in print_model.materials:
+        quantity_per_copy = association.quantity / print_model.copies
+        total_quantity = quantity_per_copy * requested_copies
+
         calculated_materials.append({
             "material_id": association.material_id,
             "material_name": association.material.name,
-            "quantity_per_copy": association.quantity,
+            "quantity_per_copy": quantity_per_copy,
             "unit": association.unit,
-            "total_quantity": association.quantity * requested_copies
+            "total_quantity": total_quantity
         })
 
     return {
